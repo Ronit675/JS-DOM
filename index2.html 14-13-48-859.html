@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="inputField" placeholder="Type something...">
+    <button id="todo" onclick="addTodo()">Add todo!</button>
+    <button onclick="deletefirstTodo()">Delete first todo!</button>
+    <button onclick="deletelastTodo()">Delete last todo!</button>
+    <div id="todoList"></div>
+</body>
+<script>
+    //state
+    let todos = [];
+    function addTodo() {
+        todos.push({
+            title: document.getElementById('inputField').value,
+        })
+        render();
+    }
+
+    function deletefirstTodo(){
+        todos.splice(0,1);
+        render();
+    }
+
+    function deletelastTodo(){
+        todos.splice(todos.length-1,1);
+        render();   
+    }
+
+    //Component
+    function TodoComponent(todo, i) {
+        const Eldiv = document.createElement('div');
+        const head = document.createElement('h1');
+        const delButton = document.createElement('button');
+        Eldiv.setAttribute('id', i)
+        delButton.innerText = 'Delete';
+        delButton.onclick = function () {
+            todos.splice(i, 1);
+            render();
+        }
+        head.innerHTML = todo.title;
+        Eldiv.appendChild(head);
+        Eldiv.appendChild(delButton);
+        return Eldiv;
+    }
+
+    //Render
+    function render() {
+        const todoList = document.getElementById('todoList')
+        todoList.innerHTML = '';
+        for (let i = 0; i < todos.length; i++) {
+            const todoItem = TodoComponent(todos[i], i);
+            document.querySelector('#todoList').appendChild(todoItem);
+        }
+    }
+</script>
+
+</html>
